@@ -20,6 +20,14 @@ const state = {
 const $  = (sel, root = document) => root.querySelector(sel);
 const $$ = (sel, root = document) => [...root.querySelectorAll(sel)];
 
+const icon = d => `<svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${d}</svg>`;
+const EDIT_ICON = icon('<path d="M4 20h4L19 9l-4-4L4 16z"/><path d="M13.5 6.5l4 4"/>');
+const DELETE_ICON = icon('<path d="M4 7h16M9 7V4h6v3M6 7l1 13h10l1-13"/>');
+const CATEGORY_ICONS = {
+  Food: '🍜', Transport: '🛵', Study: '📚', Housing: '🏠', Entertainment: '🎬', Shopping: '🛍️',
+  Health: '💊', OtherExpense: '📦', Salary: '💼', PartTime: '⏱️', Allowance: '🎁', OtherIncome: '💵',
+};
+
 /* ---------- Tiện ích ---------- */
 const money = n => new Intl.NumberFormat('vi-VN', { style: 'currency', currency: 'VND', maximumFractionDigits: 0 }).format(n);
 const pad = n => String(n).padStart(2, '0');
@@ -121,6 +129,7 @@ function showAuth() {
 
 function showApp(user) {
   $('#user-name').textContent = user.fullName;
+  $('#today').textContent = new Date().toLocaleDateString('vi-VN', { weekday: 'long', day: 'numeric', month: 'long' });
   $('#auth-screen').hidden = true;
   $('#app-screen').hidden = false;
   navigate('dashboard');
@@ -243,7 +252,7 @@ async function loadTasks() {
   board.classList.toggle('lg:grid-cols-3', statuses.length === 3);
   board.innerHTML = results.map((r, i) => `
     <div class="space-y-2 min-w-0">
-      <h3 class="font-semibold text-sm">${STATUSES[statuses[i]]} <span class="text-slate-400">(${r.totalItems})</span></h3>
+      <h3 class="column-title ${statuses[i]}">${STATUSES[statuses[i]]} <span class="text-slate-400">(${r.totalItems})</span></h3>
       ${r.items.map(taskCard).join('') || '<p class="card empty">Không có công việc.</p>'}
       ${r.totalItems > r.items.length ? '<p class="empty">Chỉ hiện 100 việc, hãy tìm theo từ khóa.</p>' : ''}
     </div>`).join('');
@@ -261,8 +270,8 @@ const taskCard = t => `
       </div>
     </div>
     <div class="actions">
-      <button data-action="edit" aria-label="Sửa">✏️</button>
-      <button data-action="delete" aria-label="Xóa">🗑️</button>
+      <button data-action="edit" aria-label="Sửa">${EDIT_ICON}</button>
+      <button data-action="delete" aria-label="Xóa">${DELETE_ICON}</button>
     </div>
   </article>`;
 
@@ -345,6 +354,7 @@ async function loadMoney(append = false) {
 
 const txCard = t => `
   <article class="card item" data-id="${t.id}">
+    <span class="cat ${t.type}" aria-hidden="true">${CATEGORY_ICONS[t.category]}</span>
     <div class="item-body">
       <p class="font-medium">${CATEGORIES[t.type][t.category]}</p>
       <div class="item-meta"><span>${viDate(t.transactionDate)}</span><span>${esc(t.note)}</span></div>
@@ -353,8 +363,8 @@ const txCard = t => `
       ${t.type === 'Income' ? '+' : '−'}${money(t.amount)}
     </p>
     <div class="actions">
-      <button data-action="edit" aria-label="Sửa">✏️</button>
-      <button data-action="delete" aria-label="Xóa">🗑️</button>
+      <button data-action="edit" aria-label="Sửa">${EDIT_ICON}</button>
+      <button data-action="delete" aria-label="Xóa">${DELETE_ICON}</button>
     </div>
   </article>`;
 

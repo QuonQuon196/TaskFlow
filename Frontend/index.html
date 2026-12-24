@@ -7,17 +7,20 @@
   <title>TaskFlow – Công việc &amp; Chi tiêu</title>
   <script src="https://cdn.tailwindcss.com"></script>
   <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.1/dist/chart.umd.min.js"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700;800&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="css/style.css">
 </head>
-<body class="bg-slate-100 text-slate-800 antialiased">
+<body class="antialiased">
 
   <div id="loader" class="loader" hidden><span class="spinner"></span></div>
   <div id="toasts" class="toasts" aria-live="polite" popover="manual"></div>
 
   <!-- ĐĂNG NHẬP / ĐĂNG KÝ -->
-  <section id="auth-screen" class="min-h-screen flex items-center justify-center p-4" hidden>
-    <div class="w-full max-w-sm card p-6">
-      <h1 class="text-2xl font-bold text-indigo-600 text-center">TaskFlow</h1>
+  <section id="auth-screen" class="auth-bg min-h-screen flex items-center justify-center p-4" hidden>
+    <div class="w-full max-w-sm card auth-card p-6">
+      <div class="flex justify-center mb-3"><span class="logo"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 13l4 4L19 7"/></svg></span></div>
+      <h1 class="brand text-2xl text-center">TaskFlow</h1>
       <p class="text-center text-sm text-slate-500 mb-5">Quản lý công việc &amp; chi tiêu</p>
 
       <div class="flex gap-1 bg-slate-100 rounded-xl p-1 mb-4">
@@ -46,9 +49,9 @@
 
   <!-- ỨNG DỤNG -->
   <div id="app-screen" hidden>
-    <header class="sticky top-0 z-20 bg-white border-b border-slate-200">
+    <header class="topbar sticky top-0 z-20">
       <div class="max-w-6xl mx-auto px-4 h-14 flex items-center justify-between gap-4">
-        <span class="font-bold text-lg text-indigo-600">TaskFlow</span>
+        <span class="flex items-center gap-2"><span class="logo"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 13l4 4L19 7"/></svg></span><span class="brand text-lg">TaskFlow</span></span>
         <nav class="hidden md:flex gap-1">
           <button class="nav-item px-4 py-2" data-view="dashboard">Tổng quan</button>
           <button class="nav-item px-4 py-2" data-view="tasks">Công việc</button>
@@ -65,11 +68,15 @@
 
       <!-- TỔNG QUAN -->
       <section data-page="dashboard">
+        <div class="hero-banner mb-4">
+          <p id="today" class="text-sm opacity-80"></p>
+          <h2 class="text-xl font-bold">Chúc bạn một ngày hiệu quả!</h2>
+        </div>
         <div class="grid grid-cols-2 lg:grid-cols-4 gap-3">
-          <div class="card p-4"><p class="label">Task đã xong</p><p id="stat-done" class="stat text-emerald-600">–</p></div>
-          <div class="card p-4"><p class="label">Task trễ hạn</p><p id="stat-overdue" class="stat text-rose-600">–</p></div>
-          <div class="card p-4"><p class="label">Chi tháng này</p><p id="stat-expense" class="stat">–</p></div>
-          <div class="card p-4"><p class="label">Số dư hiện tại</p><p id="stat-balance" class="stat text-indigo-600">–</p></div>
+          <div class="card stat-card p-4"><span class="chip green"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5"/><path d="M8 12l3 3 5-6"/></svg></span><p class="label">Task đã xong</p><p id="stat-done" class="stat ">–</p></div>
+          <div class="card stat-card p-4"><span class="chip red"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v6M12 17h.01"/></svg></span><p class="label">Task trễ hạn</p><p id="stat-overdue" class="stat ">–</p></div>
+          <div class="card stat-card p-4"><span class="chip amber"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 3h12v18l-3-2-3 2-3-2-3 2z"/><path d="M9 8h6M9 12h6"/></svg></span><p class="label">Chi tháng này</p><p id="stat-expense" class="stat ">–</p></div>
+          <div class="card stat-card p-4"><span class="chip violet"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="6" width="18" height="14" rx="3"/><path d="M3 10h18M16 15h2"/></svg></span><p class="label">Số dư hiện tại</p><p id="stat-balance" class="stat ">–</p></div>
         </div>
         <div class="card p-4 mt-4">
           <h2 class="font-semibold mb-3">Chi tiêu theo danh mục (tháng này)</h2>
@@ -130,9 +137,9 @@
     <button id="fab" class="fab md:hidden" aria-label="Thêm mới" hidden>+</button>
 
     <nav class="bottom-nav md:hidden">
-      <button class="nav-item" data-view="dashboard"><span>📊</span>Tổng quan</button>
-      <button class="nav-item" data-view="tasks"><span>✅</span>Công việc</button>
-      <button class="nav-item" data-view="money"><span>💰</span>Thu chi</button>
+      <button class="nav-item" data-view="dashboard"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 11l9-8 9 8"/><path d="M5 10v10h14V10"/></svg>Tổng quan</button>
+      <button class="nav-item" data-view="tasks"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5"/><path d="M8 12l3 3 5-6"/></svg>Công việc</button>
+      <button class="nav-item" data-view="money"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="6" width="18" height="14" rx="3"/><path d="M3 10h18M16 15h2"/></svg>Thu chi</button>
     </nav>
   </div>
 
