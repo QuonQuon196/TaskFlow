@@ -1,0 +1,16 @@
+@api = http://localhost:5080/api
+
+### Đăng nhập (chạy trước, client sẽ giữ cookie)
+POST {{api}}/auth/login
+Content-Type: application/json
+
+{ "email": "demo@example.com", "password": "Demo@123456" }
+
+### Dashboard
+GET {{api}}/dashboard
+
+### Công việc
+GET {{api}}/tasks?status=Todo
+
+### Tổng thu chi
+GET {{api}}/transactions/summary

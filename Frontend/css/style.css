@@ -1,0 +1,80 @@
+/* JS ẩn/hiện bằng thuộc tính hidden */
+[hidden] { display: none !important; }
+
+body { font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; -webkit-tap-highlight-color: transparent; }
+
+.card  { background: #fff; border-radius: 1rem; box-shadow: 0 1px 3px rgb(15 23 42 / .08); }
+.label { font-size: .8rem; color: #64748b; }
+.stat  { font-size: 1.35rem; font-weight: 700; overflow-wrap: anywhere; }
+.card.hero { background: #4f46e5; color: #fff; }
+.empty { text-align: center; color: #94a3b8; font-size: .875rem; padding: 1.5rem 0; }
+
+/* Input: cỡ chữ 16px để iOS không tự phóng to */
+.control, .field input, .field select, .field textarea {
+  border: 1px solid #cbd5e1; border-radius: .75rem; padding: .6rem .75rem;
+  font-size: 16px; background: #fff; min-width: 0; width: 100%;
+}
+.control { width: auto; }
+.control:focus, .field input:focus, .field select:focus, .field textarea:focus {
+  outline: 2px solid #6366f1; outline-offset: -1px;
+}
+.field { display: flex; flex-direction: column; gap: .25rem; font-size: .875rem; font-weight: 500; }
+.field small { color: #e11d48; font-weight: 400; }
+.field small:empty { display: none; }
+
+.btn-primary, .btn-light { border-radius: .75rem; padding: .65rem 1rem; font-weight: 600; font-size: .9rem; }
+.btn-primary { background: #4f46e5; color: #fff; }
+.btn-primary:hover { background: #4338ca; }
+.btn-light { background: #e2e8f0; }
+button:disabled { opacity: .6; cursor: wait; }
+
+.tab { border-radius: .6rem; padding: .5rem .6rem; font-size: .85rem; white-space: nowrap; color: #64748b; }
+.tab.active { background: #4f46e5; color: #fff; font-weight: 600; }
+
+.nav-item { color: #64748b; font-size: .8rem; border-radius: .75rem; }
+.nav-item.active { color: #4f46e5; font-weight: 700; background: #eef2ff; }
+
+.bottom-nav {
+  position: fixed; inset: auto 0 0 0; z-index: 30; display: grid; grid-template-columns: repeat(3, 1fr);
+  gap: .25rem; background: #fff; border-top: 1px solid #e2e8f0;
+  padding: .35rem .5rem calc(.35rem + env(safe-area-inset-bottom));
+}
+.bottom-nav .nav-item { display: flex; flex-direction: column; align-items: center; padding: .3rem 0; }
+.bottom-nav span { font-size: 1.25rem; }
+
+.fab {
+  position: fixed; right: 1rem; bottom: calc(5.25rem + env(safe-area-inset-bottom)); z-index: 30;
+  width: 3.5rem; height: 3.5rem; border-radius: 999px; background: #4f46e5; color: #fff;
+  font-size: 2rem; line-height: 1; box-shadow: 0 8px 20px rgb(79 70 229 / .4);
+}
+@media (min-width: 768px) { .fab, .bottom-nav { display: none; } }
+
+/* Danh sách */
+.item { display: flex; gap: .75rem; align-items: flex-start; padding: .85rem; }
+.item-body { flex: 1; min-width: 0; overflow-wrap: anywhere; }
+.item-meta { display: flex; flex-wrap: wrap; gap: .4rem; margin-top: .35rem; font-size: .75rem; color: #64748b; }
+.badge { padding: .05rem .45rem; border-radius: 999px; background: #f1f5f9; }
+.badge.High   { background: #ffe4e6; color: #be123c; }
+.badge.Medium { background: #fef3c7; color: #b45309; }
+.badge.Low    { background: #e0f2fe; color: #0369a1; }
+.overdue { color: #e11d48; font-weight: 600; }
+.done .item-title { text-decoration: line-through; color: #94a3b8; }
+.check { width: 1.35rem; height: 1.35rem; accent-color: #4f46e5; flex-shrink: 0; }
+.actions { display: flex; flex-shrink: 0; }
+.actions button { padding: .25rem .4rem; }
+
+/* Mobile: dialog trượt từ dưới lên; desktop: nằm giữa */
+.sheet {
+  border: 0; padding: 1.25rem; width: 100%; max-width: 100%; max-height: 90dvh;
+  margin: auto 0 0 0; border-radius: 1.25rem 1.25rem 0 0; color: inherit;
+}
+.sheet::backdrop { background: rgb(15 23 42 / .5); }
+@media (min-width: 640px) { .sheet { max-width: 28rem; margin: auto; border-radius: 1.25rem; } }
+
+/* Toast & loading */
+.toasts { position: fixed; inset: 1rem 1rem auto 1rem; margin: 0; padding: 0; border: 0; background: transparent; width: auto; overflow: visible; z-index: 60; display: flex; flex-direction: column; align-items: center; gap: .5rem; pointer-events: none; }
+.toast  { padding: .7rem 1rem; border-radius: .75rem; color: #fff; font-size: .875rem; background: #059669; box-shadow: 0 6px 16px rgb(15 23 42 / .2); }
+.toast.error { background: #e11d48; }
+.loader { position: fixed; top: .75rem; right: .75rem; z-index: 50; pointer-events: none; }
+.spinner { display: block; width: 1.75rem; height: 1.75rem; border: 3px solid #c7d2fe; border-top-color: #4f46e5; border-radius: 999px; animation: spin .7s linear infinite; }
+@keyframes spin { to { transform: rotate(360deg); } }
